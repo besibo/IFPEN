@@ -98,3 +98,39 @@ old |>
 
 
 cor.test(old$eruptions, old$waiting, method = "spearman")
+
+# ---- Ref pour analyse discriminante
+# --------
+library(MASS)
+data(crabs)
+crabs
+?crabs
+
+crabs <- as_tibble(crabs) |>
+  mutate(id = row_number()) |>
+  unite("group", sp, sex, remove = FALSE)
+
+crabs |>
+  count(sp, sex)
+
+library(tidymodels)
+
+split <- initial_split(crabs, prop = 0.70, strata = group) # 70% train, 30% test
+apprentissage <- training(split)
+test <- testing(split)
+
+apprentissage |>
+  select(FL:BD)
+
+mesures <- c("FL", "RW", "CL", "CW", "BD")
+
+library(GGally)
+
+apprentissage |>
+  dplyr::select(all_of(mesures)) |>
+  ggpairs(aes(colour = apprentissage$group))
+
+apprentissage |>
+  dplyr::select(all_of(mesures), group) |>
+  group_by(group) |>
+  skimr::skim()
