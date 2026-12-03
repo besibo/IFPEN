@@ -32,7 +32,7 @@ dat_num |>
 
 ###########
 
-# Données Sensa et Marie-Liesse
+# Données Senta et Marie-Liesse
 dat_raw <- read_excel("Data/RockEval/Data_StatFormation.xlsx")
 dat_raw
 
